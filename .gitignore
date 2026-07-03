@@ -1,0 +1,23 @@
+# Virtual environment
+.venv/
+venv/
+
+# Data (too large for git)
+data/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter notebooks (generated from .py files)
+*.ipynb
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
