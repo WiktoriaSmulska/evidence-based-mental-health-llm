@@ -123,7 +123,7 @@ def main():
 
     demo = gr.ChatInterface(
         fn=chat_with_empathy,
-        title=" EmpathyRAG",
+        title="Evidence-Based Mental Health LLM",
         description=DESCRIPTION,
         examples=EXAMPLES,
     )

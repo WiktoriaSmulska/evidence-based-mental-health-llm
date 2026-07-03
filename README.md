@@ -1,4 +1,4 @@
-# EmpathyRAG - Empathetic Mental Health Support Chatbot
+# Evidence-Based Mental Health LLM
 
 **Master's Thesis Project**
 
