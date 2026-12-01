@@ -5,6 +5,19 @@ venv/
 # Data (too large for git)
 data/
 
+# Local environment/secrets
+.env
+.env.*
+!.env.example
+
+# Generated evaluation artifacts and console logs
+results/
+*.log
+.ruff_cache/
+
+# GGUF model files (too large for git)
+models/
+
 # Python cache
 __pycache__/
 *.pyc

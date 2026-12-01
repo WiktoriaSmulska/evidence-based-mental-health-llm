@@ -11,7 +11,9 @@ def run_step(step_name, module_name):
     try:
         from importlib import import_module
         mod = import_module(module_name)
-        mod.main()
+        result = mod.main()
+        if isinstance(result, int) and result != 0:
+            raise RuntimeError(f"step exited with code {result}")
         elapsed = time.time() - start
         print(f"\n  {step_name} completed in {elapsed/60:.1f} minutes")
         return True
@@ -50,12 +52,12 @@ def main():
     total_elapsed = time.time() - total_start
 
     print(f"\n{'=' * 60}")
-    print(f" FULL PIPELINE COMPLETE!")
+    print(" FULL PIPELINE COMPLETE!")
     print(f"   Total time: {total_elapsed/60:.1f} minutes")
     print(f"{'=' * 60}")
-    print(f"\nNext steps:")
-    print(f"  python 04_evaluation.py    # Run evaluation experiments")
-    print(f"  python 05_web_demo.py      # Launch Gradio web UI")
+    print("\nNext steps:")
+    print("  python 04_evaluation.py    # Run evaluation experiments")
+    print("  python 05_web_demo.py      # Launch Gradio web UI")
 
 if __name__ == "__main__":
     main()
