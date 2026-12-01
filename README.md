@@ -99,7 +99,6 @@ remains the primary outcome.
 - `04_evaluation.py` — multi-seed RAG vs baseline generation, effect sizes, 95%
   bootstrap CIs, two-sided paired tests, Holm correction, mixed-effects models,
   and power/MDE.
-- `04_evaluation_extended.py` — thin wrapper around `04_evaluation.py`.
 - `07_rag_evaluation.py` — RAG-specific evaluation with conditions `rag`,
   `baseline`, `placebo` (random context), `oracle` (reference/rubric context),
   `rag_k1`, and `rag_k8`.
@@ -222,7 +221,6 @@ Outputs: `results/rag_eval_final/20261116T131810Z/` (local, git-ignored).
 | `02_knowledge_base.py` | Build the `clinical_evidence` and `empathy_styles` collections |
 | `03_rag_pipeline.py` | Dual-index retrieval + guarded GGUF generation |
 | `04_evaluation.py` | Multi-seed RAG vs baseline evaluation (supplementary), checkpoint/resume |
-| `04_evaluation_extended.py` | Compatibility wrapper around `04_evaluation.py` with separate outputs |
 | `05_web_demo.py` | Gradio interface with RAG/baseline toggle, privacy notice, citations, blind mode, session export |
 | `06_human_evaluation.py` | Blinded A/B packets, ICC/kappa, paired effects, and power/MDE |
 | `07_rag_evaluation.py` | Retrieval metrics and RAG-specific multi-condition evaluation, checkpoint/resume |
@@ -313,9 +311,7 @@ python 07_rag_evaluation.py --resume --run-dir results/rag_eval_core/<stamp>
 python 07_rag_evaluation.py --force  --run-dir results/rag_eval_core/<stamp>
 ```
 
-`04_evaluation_extended.py` writes to `data/processed/evaluation_extended` by
-default, so it cannot overwrite the main automatic results, and forwards
-`--resume`/`--force`. `08_merge_rag_responses.py` refuses to overwrite an
+`08_merge_rag_responses.py` refuses to overwrite an
 existing merged CSV unless `--force` is passed.
 
 ## Quick Start
