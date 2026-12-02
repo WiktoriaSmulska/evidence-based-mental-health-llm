@@ -189,6 +189,12 @@ def _clean_response(text: Any) -> str:
     text = re.sub(r"^\s*(RAG|Baseline)\s*:\s*", "", text, flags=re.IGNORECASE)
     text = re.sub(r"^\s*\[(RAG|Baseline)\]\s*", "", text, flags=re.IGNORECASE)
     text = re.sub(r"\s*\((RAG|Baseline)\)\s*", " ", text, flags=re.IGNORECASE)
+    # Inline numeric citations are a retrieval artifact and a blinding cue:
+    # the RAG arm uses them, the baseline cannot.  Citation quality is measured
+    # automatically, so remove the markers from the blinded rater text.
+    text = re.sub(r"\s*\[\s*\d+(?:\s*[,;–-]\s*\d+)*\s*\]", "", text)
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    text = re.sub(r"\s+([.,;:!?])", r"\1", text)
     return text.strip()
 
 
@@ -209,6 +215,8 @@ def _blinding_warnings(text: str) -> List[str]:
         warnings.append("explicit arm label")
     if re.search(r"\b(retriev|retrieved|knowledge base|source documents?)\b", text, flags=re.IGNORECASE):
         warnings.append("possible retrieval cue")
+    if re.search(r"\[\s*\d+(?:\s*[,;–-]\s*\d+)*\s*\]", text):
+        warnings.append("inline citation marker")
     return warnings
 
 

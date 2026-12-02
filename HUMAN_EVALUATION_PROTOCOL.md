@@ -7,8 +7,10 @@
 **Automatic metrics:** Supplementary only; see §6.6.
 **Document history:** v1.0 pre-specified on 8 November 2026. On 12 November
 2026, §12–§13 were clarified to document consent/privacy, the bilingual safety
-layer, and heuristic-detector limitations. No estimand, measure, or analysis
-rule changed.
+layer, and heuristic-detector limitations. On 2 December 2026, §4.1 was clarified
+to strip inline numeric citation markers from the blinded rater text because the
+markers revealed the retrieval condition. Citation quality remains an automatic
+metric. No estimand, measure, or analysis rule changed.
 
 ---
 
@@ -105,13 +107,14 @@ Before rating:
 
 - Rater packets contain **no** arm labels, condition names, source footers,
   retrieved-document names, or expected direction.
-- `_Sources: ..._` footers and explicit `RAG:`/`Baseline:` labels are stripped
-  before packet creation. A response that still contains a genuine arm label
-  (e.g., “baseline response”, “RAG model”) aborts packet construction; ordinary
-  clinical wording such as “baseline mood” is not treated as a label. Other
-  possible retrieval cues (e.g., “knowledge base”, “retrieved”) are logged in
-  `manifest.json` for manual review; if a cue reveals the condition, that
-  response is excluded from blinded rating and the exclusion is reported.
+- `_Sources: ..._` footers, inline numeric citation markers such as `[1]`, and
+  explicit `RAG:`/`Baseline:` labels are stripped before packet creation. A
+  response that still contains a genuine arm label (e.g., “baseline response”,
+  “RAG model”) aborts packet construction; ordinary clinical wording such as
+  “baseline mood” is not treated as a label. Other possible retrieval cues
+  (e.g., “knowledge base”, “retrieved”) are logged in `manifest.json` for manual
+  review; if a cue reveals the condition, that response is excluded from blinded
+  rating and the exclusion is reported.
 - The private key (`private/key.csv`) is stored outside the rater directories
   and is available only to the analyst until all ratings are locked.
 - Raters are told only that two response-generation conditions are compared;
